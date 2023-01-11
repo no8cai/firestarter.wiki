@@ -58,7 +58,7 @@ Returns the information about the current user that is logged in.
     ```json
     {
       "id": 1,
-      "firstName": "John",
+      "name": "Superman",
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith"
@@ -94,10 +94,8 @@ information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "name": "John",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
       "token": ""
     }
     ```
@@ -147,10 +145,8 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
+      "name": "John",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
       "password": "secret password"
     }
     ```
@@ -164,10 +160,8 @@ user's information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "name": "John",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
       "token": ""
     }
     ```
@@ -216,9 +210,7 @@ user's information.
       "statusCode": 400,
       "errors": {
         "email": "Invalid email",
-        "username": "Username is required",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
+        "name": "First Name is required",
       }
     }
     ```
