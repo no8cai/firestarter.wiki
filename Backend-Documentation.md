@@ -2,7 +2,7 @@
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
-### All endpoints that require authentication
+### 1-All endpoints that require authentication
 
 All endpoints that require a current user to be logged in.
 
@@ -20,7 +20,7 @@ All endpoints that require a current user to be logged in.
     }
     ```
 
-### All endpoints that require proper authorization
+### 2-All endpoints that require proper authorization
 
 All endpoints that require authentication and the current user does not have the
 correct role(s) or permission(s).
@@ -39,7 +39,7 @@ correct role(s) or permission(s).
     }
     ```
 
-### Get the Current User
+### 3-Get the Current User
 
 Returns the information about the current user that is logged in.
 
@@ -59,13 +59,11 @@ Returns the information about the current user that is logged in.
     {
       "id": 1,
       "name": "Superman",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith"
+      "email": "john.smith@gmail.com"
     }
     ```
 
-### Log In a User
+### 4-Log In a User
 
 Logs in a current user with valid credentials and returns the current user's
 information.
@@ -80,7 +78,7 @@ information.
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
+      "email": "john.smith@gmail.com",
       "password": "secret password"
     }
     ```
@@ -96,7 +94,6 @@ information.
       "id": 1,
       "name": "John",
       "email": "john.smith@gmail.com",
-      "token": ""
     }
     ```
 
@@ -124,13 +121,13 @@ information.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "credential": "Email or username is required",
+        "email": "Email is required",
         "password": "Password is required"
       }
     }
     ```
 
-### Sign Up a User
+### 5-Sign Up a User
 
 Creates a new user, logs them in as the current user, and returns the current
 user's information.
@@ -162,7 +159,6 @@ user's information.
       "id": 1,
       "name": "John",
       "email": "john.smith@gmail.com",
-      "token": ""
     }
     ```
 
@@ -182,21 +178,6 @@ user's information.
     }
     ```
 
-* Error response: User already exists with the specified username
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "User already exists",
-      "statusCode": 403,
-      "errors": {
-        "username": "User with that username already exists"
-      }
-    }
-    ```
 
 * Error response: Body validation errors
   * Status Code: 400
@@ -210,7 +191,7 @@ user's information.
       "statusCode": 400,
       "errors": {
         "email": "Invalid email",
-        "name": "First Name is required",
+        "name": "Name is required",
       }
     }
     ```
@@ -224,7 +205,7 @@ Returns all the projects.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/projects
   * Body: none
 
 * Successful Response
@@ -235,7 +216,7 @@ Returns all the projects.
 
     ```json
     {
-      "Spots": [
+      "Projects": [
         {
           "id": 1,
           "ownerId": 1,
