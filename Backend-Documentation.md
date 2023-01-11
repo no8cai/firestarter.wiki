@@ -219,7 +219,7 @@ Returns all the projects.
       "Projects": [
         {
           "id": 1,
-          "ownerId": 1,
+          "creatorId": 1,
           "address": "123 Disney Lane",
           "city": "San Francisco",
           "state": "California",
@@ -259,7 +259,7 @@ Returns all the Projects owned (created) by the current user.
       "Projects": [
         {
           "id": 1,
-          "ownerId": 1,
+          "creatorId": 1,
           "address": "123 Disney Lane",
           "city": "San Francisco",
           "state": "California",
@@ -285,7 +285,7 @@ Returns the details of a spot specified by its id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/Projects/:spotId
+  * URL: /api/Projects/:projectId
   * Body: none
 
 * Successful Response
@@ -297,7 +297,7 @@ Returns the details of a spot specified by its id.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
+      "creatorId": 1,
       "address": "123 Disney Lane",
       "city": "San Francisco",
       "state": "California",
@@ -379,7 +379,7 @@ Creates and returns a new spot.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
+      "creatorId": 1,
       "address": "123 Disney Lane",
       "city": "San Francisco",
       "state": "California",
@@ -426,7 +426,7 @@ Create and return a new image for a spot specified by id.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/Projects/:spotId/images
+  * URL: /api/Projects/:projectId/images
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -473,7 +473,7 @@ Updates and returns an existing spot.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/Projects/:spotId
+  * URL: /api/Projects/:projectId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -501,7 +501,7 @@ Updates and returns an existing spot.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
+      "creatorId": 1,
       "address": "123 Disney Lane",
       "city": "San Francisco",
       "state": "California",
@@ -561,7 +561,7 @@ Deletes an existing spot.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/Projects/:spotId
+  * URL: /api/Projects/:projectId
   * Body: none
 
 * Successful Response
@@ -614,7 +614,7 @@ Returns all the reviews written by the current user.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
+          "projectId": 1,
           "review": "This was an awesome spot!",
           "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
@@ -626,7 +626,7 @@ Returns all the reviews written by the current user.
           },
           "Spot": {
             "id": 1,
-            "ownerId": 1,
+            "creatorId": 1,
             "address": "123 Disney Lane",
             "city": "San Francisco",
             "state": "California",
@@ -655,7 +655,7 @@ Returns all the reviews that belong to a spot specified by id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/Projects/:spotId/reviews
+  * URL: /api/Projects/:projectId/reviews
   * Body: none
 
 * Successful Response
@@ -670,7 +670,7 @@ Returns all the reviews that belong to a spot specified by id.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
+          "projectId": 1,
           "review": "This was an awesome spot!",
           "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
@@ -711,7 +711,7 @@ Create and return a new review for a spot specified by id.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/Projects/:spotId/reviews
+  * URL: /api/Projects/:projectId/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -733,7 +733,7 @@ Create and return a new review for a spot specified by id.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
+      "projectId": 1,
       "review": "This was an awesome spot!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
@@ -873,7 +873,7 @@ Update and return an existing review.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
+      "projectId": 1,
       "review": "This was an awesome spot!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
@@ -971,10 +971,10 @@ Return all the bookings that the current user has made.
       "Bookings": [
         {
           "id": 1,
-          "spotId": 1,
+          "projectId": 1,
           "Spot": {
             "id": 1,
-            "ownerId": 1,
+            "creatorId": 1,
             "address": "123 Disney Lane",
             "city": "San Francisco",
             "state": "California",
@@ -1002,7 +1002,7 @@ Return all the bookings for a spot specified by id.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/Projects/:spotId/bookings
+  * URL: /api/Projects/:projectId/bookings
   * Body: none
 
 * Successful Response: If you ARE NOT the owner of the spot.
@@ -1015,7 +1015,7 @@ Return all the bookings for a spot specified by id.
     {
       "Bookings": [
         {
-          "spotId": 1,
+          "projectId": 1,
           "startDate": "2021-11-19",
           "endDate": "2021-11-20"
         }
@@ -1039,7 +1039,7 @@ Return all the bookings for a spot specified by id.
             "lastName": "Smith"
           },
           "id": 1,
-          "spotId": 1,
+          "projectId": 1,
           "userId": 2,
           "startDate": "2021-11-19",
           "endDate": "2021-11-20",
@@ -1071,7 +1071,7 @@ Create and return a new booking from a spot specified by id.
 * Require proper authorization: Spot must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /api/Projects/:spotId/bookings
+  * URL: /api/Projects/:projectId/bookings
   * Body:
 
     ```json
@@ -1090,7 +1090,7 @@ Create and return a new booking from a spot specified by id.
     ```json
     {
       "id": 1,
-      "spotId": 1,
+      "projectId": 1,
       "userId": 2,
       "startDate": "2021-11-19",
       "endDate": "2021-11-20",
@@ -1174,7 +1174,7 @@ Update and return an existing booking.
     ```json
     {
       "id": 1,
-      "spotId": 1,
+      "projectId": 1,
       "userId": 2,
       "startDate": "2021-11-19",
       "endDate": "2021-11-20",
@@ -1399,7 +1399,7 @@ Return Projects filtered by query parameters.
       "Projects":[
         {
           "id": 1,
-          "ownerId": 1,
+          "creatorId": 1,
           "address": "123 Disney Lane",
           "city": "San Francisco",
           "state": "California",
@@ -1441,4 +1441,5 @@ Return Projects filtered by query parameters.
       }
     }
     ```
+
 
