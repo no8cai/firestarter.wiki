@@ -240,12 +240,12 @@ Returns all the projects.
 
 ### Get all Projects owned by the Current User
 
-Returns all the spots owned (created) by the current user.
+Returns all the Projects owned (created) by the current user.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/current
+  * URL: /api/Projects/current
   * Body: none
 
 * Successful Response
@@ -256,7 +256,7 @@ Returns all the spots owned (created) by the current user.
 
     ```json
     {
-      "Spots": [
+      "Projects": [
         {
           "id": 1,
           "ownerId": 1,
@@ -285,7 +285,7 @@ Returns the details of a spot specified by its id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId
+  * URL: /api/Projects/:spotId
   * Body: none
 
 * Successful Response
@@ -351,7 +351,7 @@ Creates and returns a new spot.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots
+  * URL: /api/Projects
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -426,7 +426,7 @@ Create and return a new image for a spot specified by id.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/images
+  * URL: /api/Projects/:spotId/images
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -473,7 +473,7 @@ Updates and returns an existing spot.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/spots/:spotId
+  * URL: /api/Projects/:spotId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -561,7 +561,7 @@ Deletes an existing spot.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/spots/:spotId
+  * URL: /api/Projects/:spotId
   * Body: none
 
 * Successful Response
@@ -655,7 +655,7 @@ Returns all the reviews that belong to a spot specified by id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/Projects/:spotId/reviews
   * Body: none
 
 * Successful Response
@@ -711,7 +711,7 @@ Create and return a new review for a spot specified by id.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/Projects/:spotId/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1002,7 +1002,7 @@ Return all the bookings for a spot specified by id.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/bookings
+  * URL: /api/Projects/:spotId/bookings
   * Body: none
 
 * Successful Response: If you ARE NOT the owner of the spot.
@@ -1071,7 +1071,7 @@ Create and return a new booking from a spot specified by id.
 * Require proper authorization: Spot must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/bookings
+  * URL: /api/Projects/:spotId/bookings
   * Body:
 
     ```json
@@ -1369,14 +1369,14 @@ Delete an existing image for a Review.
     }
     ```
 
-## Add Query Filters to Get All Spots
+## Add Query Filters to Get All Projects
 
-Return spots filtered by query parameters.
+Return Projects filtered by query parameters.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/Projects
   * Query Parameters
     * page: integer, minimum: 1, maximum: 10, default: 1
     * size: integer, minimum: 1, maximum: 20, default: 20
@@ -1396,7 +1396,7 @@ Return spots filtered by query parameters.
 
     ```json
     {
-      "Spots":[
+      "Projects":[
         {
           "id": 1,
           "ownerId": 1,
@@ -1441,3 +1441,4 @@ Return spots filtered by query parameters.
       }
     }
     ```
+
