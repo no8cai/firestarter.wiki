@@ -590,7 +590,7 @@ Updates and returns an existing spot.
     }
     ```
 
-### Delete a Project
+### 12-Delete a Project
 
 Deletes an existing project.
 
