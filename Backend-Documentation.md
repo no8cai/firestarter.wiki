@@ -626,5 +626,298 @@ Deletes an existing project.
       "statusCode": 404
     }
     ```
+## Rewards
+
+### Create a reward for a Project based on the Project's ID
+
+Create and return a new reward for a project specified by ID.
+
+- Require Authentication: true
+- Require proper authorization: Project must belong to the current user
+- Request
+
+  - Method: POST
+  - URL: /api/projects/:projectId/rewards
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+  {
+    "title": "A Project",
+    "price": 1.0,
+    "description": "A virtual high five!",
+    "physicalGoods": false,
+    "estimatedDevlivery": "2050-11-19"
+  }
+  ```
+
+- Successful Reponse
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+  {
+    "id": 1,
+    "projectId": 1,
+    "title": "A Project",
+    "price": 1.0,
+    "description": "A virtual high five!",
+    "physicalGoods": false,
+    "estimatedDevlivery": "2050-11-19",
+    "createdAt": "2021-11-19 20:39:36",
+    "updatedAt": "2021-11-19 20:39:36"
+  }
+  ```
+
+- Error Response: Body validation errors
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body
+  ```json
+  {
+    "message": "Validation error",
+    "statusCode": 400,
+    "errors": {
+      "title": "Title text is required.",
+      "price": "Must set a price for this reward.",
+      "description": "Reward description text is required.",
+      "physicalGoods": "Must select phsyical or virtual reward",
+      "estimatedDelivery": "Reward delivery date must be set some time in the future."
+    }
+  }
+  ```
+
+### Get all rewards by Project's ID
+
+Returns all of the rewards that belong to a project specified by ID.
+
+- Require authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/projects/:projectId/rewards
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+  "Rewards": [
+      {
+          "id": 1,
+          "projectId": 1,
+          "title": "A Project",
+          "price": 1.00,
+          "description": "A virtual high five!",
+          "physicalGoods": false,
+          "estimatedDevlivery": "2050-11-19",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+      }
+  ]
+
+  ```
+
+- Error response: Couldn't find a project with the specified ID
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    "message": "Project couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+### Get reward details based on reward ID
+
+Returns reward details based on reward ID.
+
+- Require authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/projects/:projectId/rewards/:rewardId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+  "Rewards": [
+      {
+          "id": 1,
+          "projectId": 1,
+          "title": "A Project",
+          "price": 1.00,
+          "description": "A virtual high five!",
+          "physicalGoods": false,
+          "estimatedDevlivery": "2050-11-19",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+      }
+  ]
+
+  ```
+
+- Error response: Couldn't find a reward with the specified ID
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    "message": "Reward couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+### Update a reward
+
+Uodates and returns an existing reward.
+
+- Require Authentication: true
+- Require proper authorization: Project must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/projects/:projectId/rewards/:rewardId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "title": "A Project",
+      "price": 1.0,
+      "description": "A virtual high five!",
+      "physicalGoods": false,
+      "estimatedDevlivery": "2050-11-19"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "projectId": 1,
+      "title": "A Project",
+      "price": 1.0,
+      "description": "A virtual high five!",
+      "physicalGoods": false,
+      "estimatedDevlivery": "2050-11-19",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "title": "Title text is required.",
+        "price": "Must set a price for this reward.",
+        "description": "Reward description text is required.",
+        "physicalGoods": "Must select phsyical or virtual reward",
+        "estimatedDelivery": "Reward delivery date must be set."
+      }
+    }
+    ```
+
+- Error response: Couldn't find a reward with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Reward couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a reward
+
+Deleted an existing reward
+
+- Require Authentication: true
+- Require proper authorization: Project must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/projects/:projectId/rewards/:rewardId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Reward with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Reward couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+- Error response: Cannot delete rewards if campaign has reached end date
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Cannot delete rewards if campaign has reached end date",
+      "statusCode": 403
+    }
+    ```
 
 
