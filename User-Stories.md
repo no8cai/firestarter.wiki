@@ -79,7 +79,7 @@
 ### Create Pledge
 
 * As a logged in user, I want to be able to create new pledges to other users projects.
-  * When I'm on the `????????' page:
+  * When I'm on the `????????` page:
     * I can create and submit a new pledge to the project page:
       * So that I can fund others projects that I beleive in.
 
