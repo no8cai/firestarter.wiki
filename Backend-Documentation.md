@@ -230,7 +230,7 @@ Returns all the projects.
           "videoUrl": "video.url",
           "fundingGoal": 30000,
           "startDate": 2022-01-10,
-          "endDate": 2022-05-04,
+          "endDate": 2022-07-10,
           "description": "This sourcebook is designed for all Nightfell fans and newcomers.",
           "riskChallenges": "People may not like arts",
           "status": "not complete",
