@@ -30,11 +30,11 @@ store = {
     },
   },
   // Review has two separate slices for the different data responses received from API routes.
-  review: {
+  pledge: {
     // When on a single spot, use the spot slice.
-    spot: {
-      [reviewId]: {
-        reviewData,
+    project: {
+      [pledgeId]: {
+        pledgeData,
         User: {
           userData,
         },
