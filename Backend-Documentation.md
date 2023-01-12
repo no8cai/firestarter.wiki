@@ -198,7 +198,7 @@ user's information.
 
 ## PROJECTS
 
-### Get all projects
+### 6-Get all projects
 
 Returns all the projects.
 
@@ -220,13 +220,14 @@ Returns all the projects.
         {
           "id": 1,
           "creatorId": 1,
-          "address": "123 Disney Lane",
+          "category": "Art",
+          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
+          "title": "App Academy",
+          "imageUrl": "http:/",
+          "videoUrl": "App Academy",
           "description": "Place where web developers are created",
           "price": 123,
           "createdAt": "2021-11-19 20:39:36",
