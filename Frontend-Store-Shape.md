@@ -4,26 +4,26 @@ store = {
   // For the log-in user data information
   session: {},
   // For the spot information. This state have 3 slice of dataset.
-  spot: {
+  project: {
     //Hold information for landing page. 
-    allspots: {
-      [spotId]: {
-        spotData,
+    allprojects: {
+      [projectId]: {
+        projectData,
       },
       // These optional ordered lists are for developer to be able to store an order as data displayed.
       // developer can do this on the frontend instead of in developer's slice is state which is why it is optional.
       optionalOrderedList: [],
     },
     // singleSpot has more data that the allSpots slice. Review your API Docs for more information.
-    singlespot:{
-      spotData,
-      SpotImages: [imagesData],
-      Owner: {
-        ownerData,
+    singlerpoject:{
+      projectData,
+      projectImages: [imagesData],
+      creator: {
+        creatData,
       }
     }
     //userspots store the logged user information for the spots belong to current user.
-    userspots:{
+    userprojects:{
       [spotId]: {
         spotData,
       },
