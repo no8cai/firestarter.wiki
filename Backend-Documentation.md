@@ -919,7 +919,6 @@ Deleted an existing reward
       "statusCode": 403
     }
     ```
-
 ## Pledges
 
 ###  PL1: Get all pledges for all users (never used?)
@@ -984,12 +983,12 @@ Returns all the pledges owned (created) by the current user.
     {
       "pledges": [
         {
-          "id": 1,
-          "creatorId": 1,
-“backerId”:1,
-“pledgeId”:1,
+           "id": 1,
+           "creatorId": 1,
+           “backerId”: 1,
+“pledgeId”: 1,
 “received”: False
-“Reward”: {
+“Reward”:  {
 “id”: 1,
 “price” 20,
 “title”: “Book for kids”,
@@ -1026,8 +1025,8 @@ Returns all the pledges owned (created) by the current user.
     {
       "pledges": [
         {
-          "id": 1,
-          "creatorId": 1,
+           "id": 1,
+           "creatorId": 1,
 “backerId”:1,
 “pledgeId”:1,
 “received”: False
@@ -1058,10 +1057,10 @@ Returns the details of a Pledge specified by its id.
 
     ```json
         {
-           "id": 1,
-          "creatorId": 1,
-“backerId”:1,
-“pledgeId”:1
+            "id": 1,
+            "creatorId": 1, 
+ “backerId”:1, 
+ “pledgeId”:1
     }
     ```
 
@@ -1104,9 +1103,9 @@ Creates and returns a new Pledge for a reward based on the specified Id..
 
     ```json
     {
-          "id": 1,
-          "creatorId": 1,
-“backerId”:1,
+           "id": 1,
+           "creatorId": 1,
+            “backerId”:1,
 “pledgeId”:1,
 “received”: False,
  "createdAt": "2021-11-19 20:39:36",
@@ -1119,30 +1118,16 @@ Creates and returns a new Pledge for a reward based on the specified Id..
 }
     }
     ```
+Error response: Couldn't find a Reward with the specified id
+Status Code: 404
+Headers:
+Content-Type: application/json
+Body:
+{
+  "message": "Reward couldn't be found",
+  "statusCode": 404
+}
 
-* Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
-      }
-    }
-    ```
 
 
 ### PL6: Edit a pledge (required)
@@ -1271,5 +1256,4 @@ Deletes an existing Pledge.
       "statusCode": 404
     }
     ```
-
 
