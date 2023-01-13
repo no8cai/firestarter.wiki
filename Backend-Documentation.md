@@ -920,4 +920,356 @@ Deleted an existing reward
     }
     ```
 
+## Pledges
+
+###  PL1: Get all pledges for all users (never used?)
+
+Returns all the pledges.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/pledges
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+       {
+      "pledges": [
+        {
+          "id": 1,
+          "creatorId": 1,
+“backerId”:1,
+“pledgeId”:1,
+“received”: False
+“Reward”: {
+“id”: 1,
+“price” 20,
+“title”: “Book for kids”,
+“status”: “Fully funded”
+},
+“Project”: {
+“id”: 1,
+status: False, (should status be a boolean?)
+}
+        }
+      ]
+    }
+    ```
+
+### PL2: Get all pledges owned by the Current User for all their projects (low priority)
+#will want associated reward title, project title, reward price, status of project, boolean for receiving the gift for the full project page which is lower priority
+#for just the modal, we only need the name of the associated project
+
+Returns all the pledges owned (created) by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/pledges/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pledges": [
+        {
+          "id": 1,
+          "creatorId": 1,
+“backerId”:1,
+“pledgeId”:1,
+“received”: False
+“Reward”: {
+“id”: 1,
+“price” 20,
+“title”: “Book for kids”,
+“status”: “Fully funded”
+},
+“Project”: {
+“id”: 1,
+status: False, (should status be a boolean?)
+}
+        }
+      ]
+    }
+    ```
+
+### PL3: Get all pledges associated with a Project (lower priority)
+#will want associated reward title, project title, reward price, status of project, boolean for receiving the gift for the full project page which is lower priority
+#for just the modal, we only need the name of the associated project
+
+Returns all the pledges owned (created) by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/pledges/project/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pledges": [
+        {
+          "id": 1,
+          "creatorId": 1,
+“backerId”:1,
+“pledgeId”:1,
+“received”: False
+“Reward”: {
+“id”: 1,
+“price” 20,
+“title”: “Book for kids”,
+“status”: “Fully funded”
+},
+        }
+      ]
+    }
+### PL4: Get details of a pledge from an id (never used?)
+
+Returns the details of a Pledge specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/pledges/:pledgeId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+        {
+           "id": 1,
+          "creatorId": 1,
+“backerId”:1,
+“pledgeId”:1
+    }
+    ```
+
+* Error response: Couldn't find a Pledge with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+   {
+  "message": "Pledge couldn't be found",
+  "statusCode": 404
+ }
+
+    ```
+
+### PL5: Create a pledge for a Reward based on the Reward’s Id (required)
+
+Creates and returns a new Pledge for a reward based on the specified Id..
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/pledges
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+   None?
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "creatorId": 1,
+“backerId”:1,
+“pledgeId”:1,
+“received”: False,
+ "createdAt": "2021-11-19 20:39:36",
+  "updatedAt": "2021-11-19 20:39:36",
+“Reward”: {
+“id”: 1,
+“price” 20,
+“title”: “Book for kids”,
+“status”: “Fully funded”
+}
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "country": "Country is required",
+        "lat": "Latitude is not valid",
+        "lng": "Longitude is not valid",
+        "name": "Name must be less than 50 characters",
+        "description": "Description is required",
+        "price": "Price per day is required"
+      }
+    }
+    ```
+
+
+### PL6: Edit a pledge (required)
+
+Updates and returns an existing Pledge.
+
+* Require Authentication: true
+* Require proper authorization: Pledge must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/pledges/:pledgeId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+         {
+          "id": 1,
+          "creatorId": 1,
+“backerId”:1,
+“pledgeId”:1,
+“received”: False, #this part could change
+“Reward”: {
+“id”: 1,   #this part could change
+“price” 20,
+“title”: “Book for kids”,
+“status”: “Fully funded”
+}
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+      {
+          "id": 1,
+          "creatorId": 1,
+“backerId”:1,
+“pledgeId”:1,
+“received”: False,
+ "createdAt": "2021-11-19 20:39:36",
+  "updatedAt": "2021-11-19 20:39:36",
+“Reward”: {
+“id”: 1,
+“price” 20,
+“title”: “Book for kids”,
+“status”: “Fully funded”
+}
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "country": "Country is required",
+        "lat": "Latitude is not valid",
+        "lng": "Longitude is not valid",
+        "name": "Name must be less than 50 characters",
+        "description": "Description is required",
+        "price": "Price per day is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Pledge with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pledge couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### PL7: Delete a pledge (required)
+
+Deletes an existing Pledge.
+
+* Require Authentication: true
+* Require proper authorization: Pledge must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/pledges/:pledgeId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Pledge with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pledge couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
 
