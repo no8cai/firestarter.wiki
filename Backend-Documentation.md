@@ -648,7 +648,7 @@ Create and return a new reward for a project specified by ID.
     "price": 1.0,
     "description": "A virtual high five!",
     "physicalGoods": false,
-    "estimatedDevlivery": "2050-11-19"
+    "estimatedDelivery": "2050-11-19"
   }
   ```
 
@@ -667,7 +667,7 @@ Create and return a new reward for a project specified by ID.
     "price": 1.0,
     "description": "A virtual high five!",
     "physicalGoods": false,
-    "estimatedDevlivery": "2050-11-19",
+    "estimatedDelivery": "2050-11-19",
     "createdAt": "2021-11-19 20:39:36",
     "updatedAt": "2021-11-19 20:39:36"
   }
@@ -719,7 +719,7 @@ Returns all of the rewards that belong to a project specified by ID.
           "price": 1.00,
           "description": "A virtual high five!",
           "physicalGoods": false,
-          "estimatedDevlivery": "2050-11-19",
+          "estimatedDelivery": "2050-11-19",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
       }
@@ -766,7 +766,7 @@ Returns reward details based on reward ID.
           "price": 1.00,
           "description": "A virtual high five!",
           "physicalGoods": false,
-          "estimatedDevlivery": "2050-11-19",
+          "estimatedDelivery": "2050-11-19",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
       }
@@ -806,7 +806,7 @@ Uodates and returns an existing reward.
       "price": 1.0,
       "description": "A virtual high five!",
       "physicalGoods": false,
-      "estimatedDevlivery": "2050-11-19"
+      "estimatedDelivery": "2050-11-19"
     }
     ```
 
@@ -825,7 +825,7 @@ Uodates and returns an existing reward.
       "price": 1.0,
       "description": "A virtual high five!",
       "physicalGoods": false,
-      "estimatedDevlivery": "2050-11-19",
+      "estimatedDelivery": "2050-11-19",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
