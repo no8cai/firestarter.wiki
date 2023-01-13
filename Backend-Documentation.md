@@ -986,18 +986,18 @@ Returns all the pledges owned (created) by the current user.
            "id": 1,
            "creatorId": 1,
            “backerId”: 1,
-“pledgeId”: 1,
-“received”: False
-“Reward”:  {
-“id”: 1,
-“price” 20,
-“title”: “Book for kids”,
-“status”: “Fully funded”
-},
-“Project”: {
-“id”: 1,
-status: False, (should status be a boolean?)
-}
+           “pledgeId”: 1,
+           “received”: False,
+           “Reward”:  {
+           “id”: 1,
+           “price” 20,
+           “title”: “Book for kids”,
+           “status”: “Fully funded”
+           },
+           “Project”: {
+           “id”: 1,
+           status: False, (should status be a boolean?)
+           }
         }
       ]
     }
