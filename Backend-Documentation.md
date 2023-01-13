@@ -1257,3 +1257,62 @@ Deletes an existing Pledge.
     }
     ```
 
+## Search
+
+###  S1: Get all search results for any user
+
+Returns all the projects matching search parameters
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/search
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Projects": [
+        {
+          "id": 1,
+          "creatorId": 1,
+          "category": "Art",
+          "subcategory": "Music",
+          "city": "San Francisco",
+          "state": "California",
+          "country": "United States of America",
+          "title": "App Academy",
+          "imageUrl": "image.url",
+          "videoUrl": "video.url",
+          "fundingGoal": 30000,
+          "startDate": "2022-01-10",
+          "endDate": "2022-05-04",
+          "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
+          "riskChallenges": "People may not like arts",
+          "status": "not complete",
+          "budget": 2000,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Project with the specified parameters
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "No Projects could be found",
+      "statusCode": 404
+    }
+    ```
+
