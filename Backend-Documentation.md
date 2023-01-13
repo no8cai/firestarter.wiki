@@ -1087,6 +1087,7 @@ Updates and returns an existing Pledge.
 
 * Require Authentication: true
 * Require proper authorization: Pledge must belong to the current user
+* The only part that changes is the reward Id
 * Request
   * Method: PUT
   * URL: /api/pledges/:pledgeId
@@ -1101,7 +1102,7 @@ Updates and returns an existing Pledge.
           "backerId":1,
           "pledgeId":1,
           "Reward": {
-            "id": 1,   //this is the only part that changes
+            "id": 1,
             }
         }
     ```
