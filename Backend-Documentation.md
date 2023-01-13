@@ -2,7 +2,7 @@
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
-### 1-All endpoints that require authentication
+### U1-All endpoints that require authentication
 
 All endpoints that require a current user to be logged in.
 
@@ -20,7 +20,7 @@ All endpoints that require a current user to be logged in.
     }
     ```
 
-### 2-All endpoints that require proper authorization
+### U2-All endpoints that require proper authorization
 
 All endpoints that require authentication and the current user does not have the
 correct role(s) or permission(s).
@@ -39,7 +39,7 @@ correct role(s) or permission(s).
     }
     ```
 
-### 3-Get the Current User
+### U3-Get the Current User
 
 Returns the information about the current user that is logged in.
 
@@ -63,7 +63,7 @@ Returns the information about the current user that is logged in.
     }
     ```
 
-### 4-Log In a User
+### U4-Log In a User
 
 Logs in a current user with valid credentials and returns the current user's
 information.
@@ -127,7 +127,7 @@ information.
     }
     ```
 
-### 5-Sign Up a User
+### U5-Sign Up a User
 
 Creates a new user, logs them in as the current user, and returns the current
 user's information.
@@ -198,7 +198,7 @@ user's information.
 
 ## PROJECTS
 
-### 6-Get all projects
+### PR1-Get all projects - DONE
 
 Returns all the projects.
 
@@ -221,7 +221,6 @@ Returns all the projects.
           "id": 1,
           "creatorId": 1,
           "category": "Art",
-          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
@@ -232,17 +231,27 @@ Returns all the projects.
           "startDate": "2022-01-10",
           "endDate": "2022-07-10",
           "description": "This sourcebook is designed for all Nightfell fans and newcomers.",
-          "riskChallenges": "People may not like arts",
-          "status": "not complete",
-          "budget": 2000,
+          "risks": "People may not like arts",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
+          "Rewards": {
+           "id": 1,
+           "projectId": 1,
+           "title": "The super cool project",
+           "price": 100,
+           "description": "The most fun thing ever"
+           },
+           "Creator": {
+            "id":1,
+            "name": "Kirin"
+           }
+
         }
       ]
     }
     ```
 
-### 7-Get all Projects owned by the Current User
+### PR2-Get all Projects owned by the Current User - DONE
 
 Returns all the Projects owned (created) by the current user.
 
@@ -259,13 +268,12 @@ Returns all the Projects owned (created) by the current user.
   * Body:
 
     ```json
-    {
+     {
       "Projects": [
         {
           "id": 1,
           "creatorId": 1,
           "category": "Art",
-          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
@@ -274,19 +282,29 @@ Returns all the Projects owned (created) by the current user.
           "videoUrl": "video.url",
           "fundingGoal": 30000,
           "startDate": "2022-01-10",
-          "endDate": "2022-05-04",
-          "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-          "riskChallenges": "People may not like arts",
-          "status": "not complete",
-          "budget": 2000,
+          "endDate": "2022-07-10",
+          "description": "This sourcebook is designed for all Nightfell fans and newcomers.",
+          "risks": "People may not like arts",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
+          "Rewards": {
+           "id": 1,
+           "projectId": 1,
+           "title": "The super cool project",
+           "price": 100,
+           "description": "The most fun thing ever"
+           },
+           "Creator": {
+            "id":1,
+            "name": "Kirin"
+           }
+
         }
       ]
     }
     ```
 
-### 8-Get details of a project from an id
+### PR3-Get details of a project from an id  - DONE
 
 Returns the details of a project specified by its id.
 
@@ -307,7 +325,6 @@ Returns the details of a project specified by its id.
         "id": 1,
         "creatorId": 1,
         "category": "Art",
-        "subcategory": "Music",
         "city": "San Francisco",
         "state": "California",
         "country": "United States of America",
@@ -318,25 +335,14 @@ Returns the details of a project specified by its id.
         "startDate": "2022-01-10",
         "endDate": "2022-05-04",
         "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-        "riskChallenges": "People may not like arts",
+        "risks": "People may not like arts",
         "status": "not complete",
-        "budget": 2000,
         "createdAt": "2021-11-19 20:39:36",
         "updatedAt": "2021-11-19 20:39:36",
-        "projectImages": [
-              {
-                "id": 1,
-                "url": "image url"
-              },
-           {
-             "id": 2,
-             "url": "image url"
-           }
-         ],
-      "creator": {
-        "id": 1,
-        "name": "John"
-      }
+        "creator": {
+          "id": 1,
+          "name": "John"
+        }
     }
     ```
 
@@ -353,9 +359,9 @@ Returns the details of a project specified by its id.
     }
     ```
 
-### 9-Create a Project
+### PR4-Create a Project  - // need to add end date validations like booking feature
 
-Creates and returns a new spot.
+Creates and returns a new project.
 
 * Require Authentication: true
 * Request
@@ -368,7 +374,6 @@ Creates and returns a new spot.
     ```json
     {
           "category": "Art",
-          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
@@ -379,9 +384,7 @@ Creates and returns a new spot.
           "startDate": "2022-01-10",
           "endDate": "2022-05-04",
           "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-          "riskChallenges": "People may not like arts",
-          "status": "not complete",
-          "budget": 2000,
+          "risk": "People may not like arts"
     }
     ```
 
@@ -392,11 +395,11 @@ Creates and returns a new spot.
   * Body:
 
     ```json
-    {
+
+        {
           "id": 1,
           "creatorId": 1,
           "category": "Art",
-          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
@@ -405,14 +408,24 @@ Creates and returns a new spot.
           "videoUrl": "video.url",
           "fundingGoal": 30000,
           "startDate": "2022-01-10",
-          "endDate": "2022-05-04",
-          "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-          "riskChallenges": "People may not like arts",
-          "status": "not complete",
-          "budget": 2000,
+          "endDate": "2022-07-10",
+          "description": "This sourcebook is designed for all Nightfell fans and newcomers.",
+          "risks": "People may not like arts",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-    }
+          "Rewards": {
+           "id": 1,
+           "projectId": 1,
+           "title": "The super cool project",
+           "price": 100,
+           "description": "The most fun thing ever"
+           },
+           "Creator": {
+            "id":1,
+            "name": "Kirin"
+           }
+        }
+
     ```
 
 * Error Response: Body validation error
@@ -427,7 +440,6 @@ Creates and returns a new spot.
       "statusCode": 400,
       "errors": {
           "category": "category is required",
-          "subcategory": "subcategory is required",
           "city": "city is required",
           "state": "state is required",
           "country": "country is required",
@@ -436,63 +448,18 @@ Creates and returns a new spot.
           "startDate": "startDate is required",
           "endDate": "endDate is required",
           "description": "description is required",
-          "riskChallenges": "riskChallenge is required",
-          "budget": "budget is required",
+          "risks": "risk is required"
       }
     }
     ```
 
-### 10-Add an Image to a project based on the project's id
 
-Create and return a new image for a spot specified by id.
+### PR5-Edit a Project - need to add end date validations like booking feature
 
-* Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/projects/:projectId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Project couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### 11-Edit a Project
-
-Updates and returns an existing spot.
+Updates and returns an existing project.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Project must belong to the current user
 * Request
   * Method: PUT
   * URL: /api/projects/:projectId
@@ -503,7 +470,6 @@ Updates and returns an existing spot.
     ```json
     {
           "category": "Art",
-          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
@@ -514,9 +480,8 @@ Updates and returns an existing spot.
           "startDate": "2022-01-10",
           "endDate": "2022-05-04",
           "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-          "riskChallenges": "People may not like arts",
-          "status": "not complete",
-          "budget": 2000,
+          "risks": "People may not like arts",
+          "status": "not complete"
     }
     ```
 
@@ -527,11 +492,10 @@ Updates and returns an existing spot.
   * Body:
 
     ```json
-    {
+      {
           "id": 1,
           "creatorId": 1,
           "category": "Art",
-          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
@@ -540,14 +504,23 @@ Updates and returns an existing spot.
           "videoUrl": "video.url",
           "fundingGoal": 30000,
           "startDate": "2022-01-10",
-          "endDate": "2022-05-04",
-          "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-          "riskChallenges": "People may not like arts",
-          "status": "not complete",
-          "budget": 2000,
+          "endDate": "2022-07-10",
+          "description": "This sourcebook is designed for all Nightfell fans and newcomers.",
+          "risks": "People may not like arts",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-    }
+          "Rewards": {
+           "id": 1,
+           "projectId": 1,
+           "title": "The super cool project",
+           "price": 100,
+           "description": "The most fun thing ever"
+           },
+           "Creator": {
+            "id":1,
+            "name": "Kirin"
+           }
+        }
     ```
 
 * Error Response: Body validation error
@@ -562,7 +535,6 @@ Updates and returns an existing spot.
       "statusCode": 400,
       "errors": {
           "category": "category is required",
-          "subcategory": "subcategory is required",
           "city": "city is required",
           "state": "state is required",
           "country": "country is required",
@@ -571,8 +543,7 @@ Updates and returns an existing spot.
           "startDate": "startDate is required",
           "endDate": "endDate is required",
           "description": "description is required",
-          "riskChallenges": "riskChallenge is required",
-          "budget": "budget is required",
+          "risks": "risk is required"
       }
     }
     ```
@@ -590,7 +561,7 @@ Updates and returns an existing spot.
     }
     ```
 
-### 12-Delete a Project
+### PR6 - Delete a Project
 
 Deletes an existing project.
 
@@ -628,7 +599,7 @@ Deletes an existing project.
     ```
 ## Rewards
 
-### Create a reward for a Project based on the Project's ID
+### R1 - Create a reward for a Project based on the Project's ID - DONE
 
 Create and return a new reward for a project specified by ID.
 
@@ -644,15 +615,14 @@ Create and return a new reward for a project specified by ID.
 
   ```json
   {
-    "title": "A Project",
+    "title": "Reward of paper back book",
     "price": 1.0,
     "description": "A virtual high five!",
-    "physicalGoods": false,
     "estimatedDelivery": "2050-11-19"
   }
   ```
 
-- Successful Reponse
+- Successful Response
 
   - Status Code: 201
   - Headers:
@@ -663,10 +633,9 @@ Create and return a new reward for a project specified by ID.
   {
     "id": 1,
     "projectId": 1,
-    "title": "A Project",
+    "title": "Reward of paper back book",
     "price": 1.0,
     "description": "A virtual high five!",
-    "physicalGoods": false,
     "estimatedDelivery": "2050-11-19",
     "createdAt": "2021-11-19 20:39:36",
     "updatedAt": "2021-11-19 20:39:36"
@@ -686,13 +655,12 @@ Create and return a new reward for a project specified by ID.
       "title": "Title text is required.",
       "price": "Must set a price for this reward.",
       "description": "Reward description text is required.",
-      "physicalGoods": "Must select phsyical or virtual reward",
       "estimatedDelivery": "Reward delivery date must be set some time in the future."
     }
   }
   ```
 
-### Get all rewards by Project's ID
+### R2 - Get all rewards by Project's ID - DONE
 
 Returns all of the rewards that belong to a project specified by ID.
 
@@ -715,10 +683,9 @@ Returns all of the rewards that belong to a project specified by ID.
       {
           "id": 1,
           "projectId": 1,
-          "title": "A Project",
+          "title": "A book as a reward",
           "price": 1.00,
           "description": "A virtual high five!",
-          "physicalGoods": false,
           "estimatedDelivery": "2050-11-19",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
@@ -739,7 +706,7 @@ Returns all of the rewards that belong to a project specified by ID.
   }
   ```
 
-### Get reward details based on reward ID
+### R3 - Get reward details based on reward ID - DONE (Probably don't need this)
 
 Returns reward details based on reward ID.
 
@@ -765,7 +732,6 @@ Returns reward details based on reward ID.
           "title": "A Project",
           "price": 1.00,
           "description": "A virtual high five!",
-          "physicalGoods": false,
           "estimatedDelivery": "2050-11-19",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
@@ -786,9 +752,9 @@ Returns reward details based on reward ID.
   }
   ```
 
-### Update a reward
+###  R4- Update a reward - DONE
 
-Uodates and returns an existing reward.
+Updates and returns an existing reward.
 
 - Require Authentication: true
 - Require proper authorization: Project must belong to the current user
@@ -805,7 +771,6 @@ Uodates and returns an existing reward.
       "title": "A Project",
       "price": 1.0,
       "description": "A virtual high five!",
-      "physicalGoods": false,
       "estimatedDelivery": "2050-11-19"
     }
     ```
@@ -824,7 +789,6 @@ Uodates and returns an existing reward.
       "title": "A Project",
       "price": 1.0,
       "description": "A virtual high five!",
-      "physicalGoods": false,
       "estimatedDelivery": "2050-11-19",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
@@ -846,7 +810,6 @@ Uodates and returns an existing reward.
         "title": "Title text is required.",
         "price": "Must set a price for this reward.",
         "description": "Reward description text is required.",
-        "physicalGoods": "Must select phsyical or virtual reward",
         "estimatedDelivery": "Reward delivery date must be set."
       }
     }
@@ -866,7 +829,7 @@ Uodates and returns an existing reward.
     }
     ```
 
-### Delete a reward
+### R5- Delete a reward - DONE
 
 Deleted an existing reward
 
@@ -943,18 +906,15 @@ Returns all the pledges.
         {
            "id": 1,
            "creatorId": 1,
-           “backerId”: 1,
-           “pledgeId”: 1,
-           “received”: False,
-           “Reward”:  {
-           “id”: 1,
-           “price” 20,
-           “title”: “Book for kids”,
-           “status”: “Fully funded”
+           "backerId": 1,
+           "pledgeId": 1,
+           "Reward":  {
+           "id": 1,
+           "price": 20,
+           "title": "Book for kids"
            },
-           “Project”: {
-           “id”: 1,
-           status: False, (should status be a boolean?)
+           "Project": {
+           "id": 1
            }
         }
       ]
@@ -985,18 +945,16 @@ Returns all the pledges owned (created) by the current user.
         {
            "id": 1,
            "creatorId": 1,
-           “backerId”: 1,
-           “pledgeId”: 1,
-           “received”: False,
-           “Reward”:  {
-           “id”: 1,
-           “price” 20,
-           “title”: “Book for kids”,
-           “status”: “Fully funded”
+           "backerId": 1,
+           "pledgeId": 1,
+           "Reward":  {
+           "id": 1,
+           "price": 20,
+           "title": "Book for kids",
            },
-           “Project”: {
-           “id”: 1,
-           status: False, (should status be a boolean?)
+           "Project": {
+           "id": 1,
+           "status": false, //(should status be a boolean?)
            }
         }
       ]
@@ -1027,14 +985,12 @@ Returns all the pledges owned (created) by the current user.
         {
            "id": 1,
            "creatorId": 1,
-           “backerId”:1,
-           “pledgeId”:1,
-           “received”: False
-           “Reward”: {
-              “id”: 1,
-              “price” 20,
-              “title”: “Book for kids”,
-              “status”: “Fully funded”
+           "backerId":1,
+           "pledgeId":1,
+           "Reward": {
+              "id": 1,
+              "price": 20,
+              "title": "Book for kids"
          },
         }
       ]
@@ -1058,10 +1014,10 @@ Returns the details of a Pledge specified by its id.
     ```json
         {
             "id": 1,
-            "creatorId": 1, 
- “backerId”:1, 
- “pledgeId”:1
-    }
+            "creatorId": 1,
+            "backerId":1,
+            "pledgeId":1
+        }
     ```
 
 * Error response: Couldn't find a Pledge with the specified id
@@ -1070,6 +1026,7 @@ Returns the details of a Pledge specified by its id.
     * Content-Type: application/json
   * Body:
 
+ ```json
    {
   "message": "Pledge couldn't be found",
   "statusCode": 404
@@ -1090,9 +1047,8 @@ Creates and returns a new Pledge for a reward based on the specified Id..
   * Body:
 
     ```json
-    {
-   None?
-    }
+          { "None?"
+          }
     ```
 
 * Successful Response
@@ -1105,16 +1061,14 @@ Creates and returns a new Pledge for a reward based on the specified Id..
     {
            "id": 1,
            "creatorId": 1,
-            “backerId”:1,
-            “pledgeId”:1,
-            “received”: False,
+            "backerId":1,
+            "pledgeId":1,
             "createdAt": "2021-11-19 20:39:36",
             "updatedAt": "2021-11-19 20:39:36",
-            “Reward”: {
-               “id”: 1,
-               “price” 20,
-               “title”: “Book for kids”,
-               “status”: “Fully funded”
+            "Reward": {
+               "id": 1,
+               "price": 20,
+               "title": "Book for kids"
                }
     }
     ```
@@ -1147,14 +1101,12 @@ Updates and returns an existing Pledge.
          {
           "id": 1,
           "creatorId": 1,
-          “backerId”:1,
-          “pledgeId”:1,
-          “received”: False, #this part could change
-          “Reward”: {
-            “id”: 1,   #this part could change
-            “price” 20,
-            “title”: “Book for kids”,
-            “status”: “Fully funded”
+          "backerId":1,
+          "pledgeId":1,
+          "Reward": {
+            "id": 1,   //this part could change
+            "price": 20,
+            "title": "Book for kids"
             }
         }
     ```
@@ -1169,16 +1121,14 @@ Updates and returns an existing Pledge.
       {
           "id": 1,
           "creatorId": 1,
-          “backerId”:1,
-          “pledgeId”:1,
-          “received”: False,
+          "backerId":1,
+          "pledgeId":1,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          “Reward”: {
-             “id”: 1,
-             “price” 20,
-             “title”: “Book for kids”,
-             “status”: “Fully funded”
+          "Reward": {
+             "id": 1,
+             "price": 20,
+             "title": "Book for kids"
              }
       }
     ```
@@ -1282,7 +1232,6 @@ Returns all the projects matching search parameters
           "id": 1,
           "creatorId": 1,
           "category": "Art",
-          "subcategory": "Music",
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
@@ -1291,13 +1240,23 @@ Returns all the projects matching search parameters
           "videoUrl": "video.url",
           "fundingGoal": 30000,
           "startDate": "2022-01-10",
-          "endDate": "2022-05-04",
-          "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-          "riskChallenges": "People may not like arts",
-          "status": "not complete",
-          "budget": 2000,
+          "endDate": "2022-07-10",
+          "description": "This sourcebook is designed for all Nightfell fans and newcomers.",
+          "risks": "People may not like arts",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
+          "Rewards": {
+           "id": 1,
+           "projectId": 1,
+           "title": "The super cool project",
+           "price": 100,
+           "description": "The most fun thing ever"
+           },
+           "Creator": {
+            "id":1,
+            "name": "Kirin"
+           }
+
         }
       ]
     }
@@ -1315,4 +1274,3 @@ Returns all the projects matching search parameters
       "statusCode": 404
     }
     ```
-
