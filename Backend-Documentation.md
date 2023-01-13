@@ -712,7 +712,7 @@ Returns reward details based on reward ID.
 - Request
 
   - Method: GET
-  - URL: /api/projects/:projectId/rewards/:rewardId
+  - URL: /api/rewards/:rewardId
   - Body: none
 
 - Successful Response
@@ -759,7 +759,7 @@ Updates and returns an existing reward.
 - Request
 
   - Method: PUT
-  - URL: /api/projects/:projectId/rewards/:rewardId
+  - URL: /api/rewards/:rewardId
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -836,7 +836,7 @@ Deleted an existing reward
 - Request
 
   - Method: DELETE
-  - URL: /api/projects/:projectId/rewards/:rewardId
+  - URL: /api/rewards/:rewardId
   - Body: none
 
 - Successful Response
@@ -882,7 +882,7 @@ Deleted an existing reward
     ```
 ## Pledges
 
-###  PL1: Get all pledges for all users (never used?)
+###  PL1: Get all pledges for all users (never use)
 
 Returns all the pledges.
 
@@ -967,7 +967,7 @@ Returns all the pledges owned (created) by the current user.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/pledges/project/current
+  * URL: /api/projects/:projectId/pledges
   * Body: none
 
 * Successful Response
@@ -1039,14 +1039,13 @@ Creates and returns a new Pledge for a reward based on the specified Id..
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/pledges
+  * URL: /api/rewards/:rewardId/pledges
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
-          { "None?"
-          }
+          { "rewardId": 1 }
     ```
 
 * Successful Response
@@ -1102,9 +1101,7 @@ Updates and returns an existing Pledge.
           "backerId":1,
           "pledgeId":1,
           "Reward": {
-            "id": 1,   //this part could change
-            "price": 20,
-            "title": "Book for kids"
+            "id": 1,   //this is the only part that changes
             }
         }
     ```
@@ -1131,7 +1128,7 @@ Updates and returns an existing Pledge.
       }
     ```
 
-* Error Response: Body validation error
+* Error Response: Reward Id did not exist
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
@@ -1139,19 +1136,8 @@ Updates and returns an existing Pledge.
 
     ```json
     {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
-      }
+      "message": "Reward couldn't be found ",
+      "statusCode": 404
     }
     ```
 
@@ -1214,7 +1200,8 @@ Returns all the projects matching search parameters
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/search
+  * URL: `https://www.kickstarter.com/discover/advanced?term=Cory&staff_picks=1&goal=2&sort=magic&seed=2789404&page=1`
+  * Later add how to search and filter correctly
   * Body: none
 
 * Successful Response
