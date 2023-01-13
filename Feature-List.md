@@ -24,7 +24,7 @@ Feature List
 * Without being logged in a user can type into a search bar and be redirected to a page of results.
 * Any user can click on preselected categories to see a filtered list on a new page
 
-## BONUS - database will not be set up for these until the above categories are comolete
+## BONUS - database will not be set up for these until the above categories are complete
 ## 6. Saved/likes (create and read)
 * A logged in user can save projects they are not the owner of by clicking the save button on the project on the main page or single project pages
 
