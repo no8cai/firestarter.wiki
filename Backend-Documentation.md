@@ -1169,18 +1169,18 @@ Updates and returns an existing Pledge.
       {
           "id": 1,
           "creatorId": 1,
-“backerId”:1,
-“pledgeId”:1,
-“received”: False,
- "createdAt": "2021-11-19 20:39:36",
-  "updatedAt": "2021-11-19 20:39:36",
-“Reward”: {
-“id”: 1,
-“price” 20,
-“title”: “Book for kids”,
-“status”: “Fully funded”
-}
-    }
+          “backerId”:1,
+          “pledgeId”:1,
+          “received”: False,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          “Reward”: {
+             “id”: 1,
+             “price” 20,
+             “title”: “Book for kids”,
+             “status”: “Fully funded”
+             }
+      }
     ```
 
 * Error Response: Body validation error
