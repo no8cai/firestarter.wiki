@@ -1031,9 +1031,9 @@ Returns the details of a Pledge specified by its id.
       {
       "message": "Pledge couldn't be found",
       "statusCode": 404
-    }
+      }
 
-    ```
+  ```
 
 ### PL5: Create a pledge for a Reward based on the Reward’s Id (required)
 
