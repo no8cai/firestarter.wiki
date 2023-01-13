@@ -336,7 +336,6 @@ Returns the details of a project specified by its id.
         "endDate": "2022-05-04",
         "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
         "risks": "People may not like arts",
-        "status": "not complete",
         "createdAt": "2021-11-19 20:39:36",
         "updatedAt": "2021-11-19 20:39:36",
         "creator": {
@@ -480,8 +479,7 @@ Updates and returns an existing project.
           "startDate": "2022-01-10",
           "endDate": "2022-05-04",
           "description": "This sourcebook is designed for all Nightfell fans and all newcomer",
-          "risks": "People may not like arts",
-          "status": "not complete"
+          "risks": "People may not like arts"
     }
     ```
 
@@ -953,8 +951,7 @@ Returns all the pledges owned (created) by the current user.
            "title": "Book for kids",
            },
            "Project": {
-           "id": 1,
-           "status": false, //(should status be a boolean?)
+           "id": 1
            }
         }
       ]
