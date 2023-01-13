@@ -1027,10 +1027,11 @@ Returns the details of a Pledge specified by its id.
   * Body:
 
  ```json
-   {
-  "message": "Pledge couldn't be found",
-  "statusCode": 404
- }
+
+      {
+      "message": "Pledge couldn't be found",
+      "statusCode": 404
+    }
 
     ```
 
