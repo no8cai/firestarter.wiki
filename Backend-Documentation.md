@@ -967,7 +967,7 @@ Returns all the pledges owned (created) by the current user.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/projects/:projectId/pledges
+  * URL: /api/pledges/project/:projectId
   * Body: none
 
 * Successful Response
