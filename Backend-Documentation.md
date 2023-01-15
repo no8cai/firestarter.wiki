@@ -1045,7 +1045,9 @@ Creates and returns a new Pledge for a reward based on the specified Id..
   * Body:
 
     ```json
-          { "rewardId": 1 }
+          { "rewardId": 1,
+            "backerId":1
+           }
     ```
 
 * Successful Response
