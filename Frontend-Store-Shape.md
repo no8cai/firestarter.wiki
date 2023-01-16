@@ -5,11 +5,21 @@ store = {
   session: {},
   // For the project information. This state have 1 dataset.
   project: {
-    //Hold information for landing page and single projects 
       [projectId]: {
         projectData,
       }
-   
+  // For the rewards information.
+  rewards：{
+      [rewardId]: {
+        rewardData,
+      }
+      }
+  // For the pledges information.
+  pledges:{
+      [pledgeId]: {
+        pledgeData,
+      }
+      }
 
 
 }
