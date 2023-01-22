@@ -2,6 +2,6 @@ Welcome to the Fire Starter Wiki
 
 * [Frontend Store Shape](https://github.com/no8cai/groupfullstack/wiki/Frontend-Store-Shape)
 * [Database Schema Design](https://github.com/no8cai/groupfullstack/wiki/Database-Schema-Design)
-* [Backend API Documentation](https://github.com/no8cai/groupfullstack/wiki/Backend-Documentation)
+* [Backend API Documentation](https://github.com/no8cai/groupfullstack/wiki/Backend-API-Documentation)
 * [Feature List](https://github.com/no8cai/groupfullstack/wiki/Feature-List)
 * [User Stories](https://github.com/no8cai/groupfullstack/wiki/User-Stories)
