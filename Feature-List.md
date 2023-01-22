@@ -24,19 +24,21 @@ Feature List
 * Without being logged in a user can type into a search bar and be redirected to a page of results.
 * Any user can click on preselected categories to see a filtered list on a new page
 
-## BONUS - database will not be set up for these until the above categories are complete
-## 6. Saved/likes (create and read)
+## 6. Profile (read only)
+* A logged in user can open a modal to see all the projects they pledged or created. In this profile modal each associated project has a link
+* A separate page of all of a users pledges and a separate page of all of a users projects
+
+## BONUS - In the future we may add the following features. Currently the database is not set up for these features. 
+## 7. Saved/likes (create and read)
 * A logged in user can save projects they are not the owner of by clicking the save button on the project on the main page or single project pages
 
-## 7. Comments CRUD
+## 8. Comments CRUD
 * Without logging in users can view comments by the project creator and project pledgers 
 * Once a user pledges (purchases) a reward (item) from a project (store) they can comment on it
 * Project creators can comment back to questions from their pledgers 
 
-## 8. Updates CRUD
+## 9. Updates CRUD
 * Without being logged in users can view updates from the project creator
 * A project owner can create updates for all users to see
 
-## 9. Profile (read only)
-* A logged in user can open a modal to see all the projects they pledged, saved, or created. In this profile modal each associated project has a link
-* if time, there will also be a separate page of all of a users pledges and a separate page of all of a users projects
+
