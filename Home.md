@@ -1,4 +1,4 @@
-Welcome to the groupfullstack wiki!
+Welcome to the Fire Starter Wiki
 
 * [Frontend Store Shape](https://github.com/no8cai/groupfullstack/wiki/Frontend-Store-Shape)
 * [Database Schema Design](https://github.com/no8cai/groupfullstack/wiki/Database-Schema-Design)
