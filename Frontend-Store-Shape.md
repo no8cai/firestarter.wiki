@@ -1,26 +1,41 @@
 ```
-// Redux store for datas
+Redux Store: 
 store = {
-  // For the log-in user data information
-  session: {},
-  // For the project information. This state have 1 dataset.
-  project: {
-      [projectId]: {
-        projectData,
-      }
-  // For the rewards information.
-  rewards：{
-      [rewardId]: {
-        rewardData,
-      }
-      }
-  // For the pledges information.
-  pledges:{
-      [pledgeId]: {
-        pledgeData,
-      }
-      }
+    session: {
+        user: {}
+    }
+},
+projects: {
+    [projectId]: {
+        projectData
+    }
 
+},
+pledges: {
+    allPledges: {
+        [pledgeId]: {
+            pledgeData
+        }
+    },
+    pledgesById: {
+        [pledgeId]: {
+            pledgeData
+        }
+    },
+    singlePledge: {
+        pledgeData
+    },
+    userPledges: {
+        [pledgeId]: {
+            pledgeData
+        }
+    }
+},
+rewards: {
+    [rewardId]: {
+        rewardData
+    }
 
 }
+
 ```
